@@ -1,0 +1,8 @@
+mach create
+machine LoadPlatformDescription @platforms/cpus/stm32f103.repl
+sysbus LoadELF @C:\STM\STM32_Projects\SensorTelemetry\Debug\SensorTelemetry.elf
+showAnalyzer sysbus.usart1
+sysbus.usart1 RecordToAsciinema @/tmp/uart.log
+emulation SetGlobalQuantum "0.000025"
+cpu PerformanceInMips 125
+start
